@@ -14,7 +14,7 @@ export class SmsStrategy implements NotificationStrategy {
         resolve({
           ok: true,
         });
-        console.log(`sms notifications sent ${notification.title}`);
+        console.log(`sms notifications sent ${notification.title} to ${notification.phone}`);
       }, 3000);
     });
   }

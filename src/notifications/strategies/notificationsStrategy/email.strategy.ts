@@ -14,7 +14,7 @@ export class EmailStrategy implements NotificationStrategy {
         resolve({
           ok: true,
         });
-        console.log(`email notification sent ${notification.title}`);
+        console.log(`email notification sent ${notification.title} yo ${notification.email}`);
       }, 3000);
     });
   }

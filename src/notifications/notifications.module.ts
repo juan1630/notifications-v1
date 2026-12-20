@@ -6,9 +6,10 @@ import { NotificationRespository } from './repository/notifications.repository.j
 import { Notification } from './entities/notification.entity.js';
 import { JwtAdapter } from '../auth/adapters/jwt.adapter.js';
 import { NotificationStrategyFactory } from './strategies/notification-strategy.factory.js';
+import { UsersModule } from '../users/users.module.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Notification])],
+  imports: [TypeOrmModule.forFeature([Notification]), UsersModule],
   controllers: [NotificationsController],
   providers: [
     NotificationsService,

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Injectable,
   InternalServerErrorException,
   Logger,
@@ -11,7 +12,7 @@ import { CreateNotificationDto } from '../dto/create-notification.dto.js';
 import { UpdateNotificationDto } from '../dto/update-notification.dto.js';
 import { ContextNotificationsStrategy } from '../strategies/context.strategy.js';
 import { NotificationStrategyFactory } from '../strategies/notification-strategy.factory.js';
-
+import { UserRepository } from '../../users/repository/users.repository.js'
 @Injectable()
 export class NotificationRespository {
   private readonly logger = new Logger(NotificationRespository.name);
@@ -20,14 +21,19 @@ export class NotificationRespository {
     @InjectRepository(Notification)
     private readonly notificationRepository: Repository<Notification>,
     private readonly strategyFactory: NotificationStrategyFactory,
+    private readonly userRepository: UserRepository
   ) {}
 
   async saveNotification(
     createNotification: CreateNotificationDto,
     userId: string,
   ) {
+   
+    const user = await this.userRepository.findUserById(userId)
     const notification = {
       ...createNotification,
+      phone: user?.phoneNumber,
+      email: user?.email,
       user: {
         id: userId,
       },
@@ -53,12 +59,16 @@ export class NotificationRespository {
     title: string;
     description: string;
     chanel: string;
+    phone?: string;
+    email?: string
   }): Promise<boolean> {
     try {
       const strategy = this.strategyFactory.create(notification.chanel);
       const context = new ContextNotificationsStrategy(strategy, {
         title: notification.title,
         description: notification.description,
+        email: notification.email,
+        phone: notification.phone
       });
       const result = await context.executeStrategy();
       return result.ok;

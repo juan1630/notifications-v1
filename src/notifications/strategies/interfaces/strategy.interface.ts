@@ -7,6 +7,8 @@ export interface NotificationStrategy {
 export interface NotificationPayload {
   title: string;
   description: string;
+  phone?: string;
+  email?: string;
 }
 
 export interface NotificationResponse {

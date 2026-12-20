@@ -4,6 +4,7 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
+
 import { CreateNotificationDto } from './dto/create-notification.dto.js';
 import { UpdateNotificationDto } from './dto/update-notification.dto.js';
 import { NotificationRespository } from './repository/notifications.repository.js';
@@ -40,7 +41,7 @@ export class NotificationsService {
       if (!notification) {
         throw new NotFoundException('notification not found');
       }
-
+      
       return notification;
     } catch (error:any) {
       console.log(error);
