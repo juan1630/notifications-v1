@@ -8,6 +8,7 @@ import {
 import { CreateNotificationDto } from './dto/create-notification.dto.js';
 import { UpdateNotificationDto } from './dto/update-notification.dto.js';
 import { NotificationRespository } from './repository/notifications.repository.js';
+import { NotificationsEnum } from './enums/notifications.enum.js';
 @Injectable()
 export class NotificationsService {
   constructor(
@@ -15,10 +16,20 @@ export class NotificationsService {
   ) {}
 
   async create(createNotificationDto: CreateNotificationDto, userId: string) {
+    if (
+      createNotificationDto.chanel.trim().toUpperCase() ===
+      NotificationsEnum.Sms
+    ) {
+      if (createNotificationDto.description.length > 160) {
+        throw new BadRequestException(
+          `Description for SMS only can contains 160 characters`,
+        );
+      }
+    }
     try {
       return await this.notificationRepository.saveNotification(
         createNotificationDto,
-        userId
+        userId,
       );
     } catch (error) {
       console.log(error);
@@ -41,12 +52,12 @@ export class NotificationsService {
       if (!notification) {
         throw new NotFoundException('notification not found');
       }
-      
+
       return notification;
-    } catch (error:any) {
+    } catch (error: any) {
       console.log(error);
-      if(error.status === 404){
-        throw new NotFoundException()
+      if (error.status === 404) {
+        throw new NotFoundException();
       }
       throw new InternalServerErrorException();
     }
@@ -73,8 +84,8 @@ export class NotificationsService {
     const notificationFound = await this.findOne(id);
     if (notificationFound) {
       const resp = await this.notificationRepository.delete(id);
-      if(resp){
-        return true
+      if (resp) {
+        return true;
       }
     }
   }

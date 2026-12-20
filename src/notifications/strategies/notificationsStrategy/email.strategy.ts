@@ -3,6 +3,7 @@ import {
   NotificationResponse,
   NotificationStrategy,
 } from '../interfaces/strategy.interface.js';
+import { templateNotificationEmail } from '../../helpers/templateEmail.js'
 
 export class EmailStrategy implements NotificationStrategy {
   sendNotifications(
@@ -11,6 +12,7 @@ export class EmailStrategy implements NotificationStrategy {
     console.log('Sending email notification....');
     return new Promise<NotificationResponse>((resolve) => {
       setTimeout(() => {
+        console.log(templateNotificationEmail(notification))
         resolve({
           ok: true,
         });
