@@ -1,26 +1,50 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto.js';
-import { UpdateAuthDto } from './dto/update-auth.dto.js';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { LoginDto } from './dto/auth-login.dto.js';
+import { LoginRepository } from './repository/login.repository.js';
+import { EcryptAdapter } from '../users/adaptares/encrypt.adapter.js';
+import { User } from '../users/entities/user.entity.js';
+import { JwtAdapter } from './adapters/jwt.adapter.js';
 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
-  }
+  constructor(
+    private readonly loginRepository: LoginRepository,
+    private readonly encryptAdapter: EcryptAdapter,
+    private readonly jwtAdapter: JwtAdapter,
+  ) {}
 
-  findAll() {
-    return `This action returns all auth`;
+  async create(createAuthDto: LoginDto) {
+    try {
+      const { email, password } = createAuthDto;
+      const userFound = (await this.loginRepository.findUserByEmail(
+        email,
+      )) as User;
+
+      if (!userFound) {
+        throw new NotFoundException('User not found');
+      }
+
+      if (this.encryptAdapter.comparePassword(password, userFound.password)) {
+        const token = this.jwtAdapter.createToken(userFound.id);
+
+        return {
+          userFound,
+          token,
+        };
+      } else {
+        throw new BadRequestException('Incorrect credentials');
+      }
+    } catch (error: any) {
+      console.log(error);
+      throw new BadRequestException(error.message);
+    }
   }
 
   findOne(id: number) {
     return `This action returns a #${id} auth`;
-  }
-
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
   }
 }

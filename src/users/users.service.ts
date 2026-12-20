@@ -1,26 +1,47 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
-import { UpdateUserDto } from './dto/update-user.dto.js';
+import { UserRepository } from './repository/users.repository.js';
+import { EcryptAdapter } from './adaptares/encrypt.adapter.js';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  constructor(
+    private userRespository: UserRepository,
+    private readonly encryptAdapter: EcryptAdapter,
+  ) {}
+  async create(createUserDto: CreateUserDto) {
+    try {
+      const { password, email, ...userDetails } = createUserDto;
+      const hashedPassword = this.encryptAdapter.encryptPassword(password);
+      const userResponse = await this.userRespository.createUser({
+        ...userDetails,
+        email,
+        password: hashedPassword,
+      });
+      return userResponse;
+    } catch (error: any) {
+      console.log(error);
+      if (error.code === '23505') {
+        throw new BadRequestException(error.detail);
+      }
+      throw new InternalServerErrorException();
+    }
   }
 
-  findAll() {
-    return `This action returns all users`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
-  }
-
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async findOne(id: string) {
+    try {
+      const userFound = await this.userRespository.findUserById(id);
+      if (!userFound) {
+        throw new BadRequestException(`User with ID: ${id} not found`);
+      }
+      return userFound;
+    } catch (error: any) {
+      console.log(error);
+      throw new InternalServerErrorException(error.detail);
+    }
   }
 }

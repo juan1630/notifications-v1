@@ -1,26 +1,80 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateNotificationDto } from './dto/create-notification.dto.js';
 import { UpdateNotificationDto } from './dto/update-notification.dto.js';
-
+import { NotificationRespository } from './repository/notifications.repository.js';
 @Injectable()
 export class NotificationsService {
-  create(createNotificationDto: CreateNotificationDto) {
-    return 'This action adds a new notification';
+  constructor(
+    private readonly notificationRepository: NotificationRespository,
+  ) {}
+
+  async create(createNotificationDto: CreateNotificationDto, userId: string) {
+    try {
+      return await this.notificationRepository.saveNotification(
+        createNotificationDto,
+        userId
+      );
+    } catch (error) {
+      console.log(error);
+      throw new InternalServerErrorException();
+    }
   }
 
-  findAll() {
-    return `This action returns all notifications`;
+  findAll(id: string) {
+    try {
+      return this.notificationRepository.getAll(id);
+    } catch (error) {
+      console.log(error);
+      throw new InternalServerErrorException();
+    }
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} notification`;
+  async findOne(id: string) {
+    try {
+      const notification = await this.notificationRepository.findById(id);
+      if (!notification) {
+        throw new NotFoundException('notification not found');
+      }
+
+      return notification;
+    } catch (error:any) {
+      console.log(error);
+      if(error.status === 404){
+        throw new NotFoundException()
+      }
+      throw new InternalServerErrorException();
+    }
   }
 
-  update(id: number, updateNotificationDto: UpdateNotificationDto) {
-    return `This action updates a #${id} notification`;
+  async update(id: string, updateNotificationDto: UpdateNotificationDto) {
+    const notification = await this.findOne(id);
+    if (!notification) {
+      throw new NotFoundException(`Notication with ID: ${id} not found`);
+    }
+
+    const updatedResponse = await this.notificationRepository.updateById(
+      id,
+      updateNotificationDto,
+    );
+    if (updatedResponse) {
+      return true;
+    }
+
+    throw new BadRequestException();
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} notification`;
+  async remove(id: string) {
+    const notificationFound = await this.findOne(id);
+    if (notificationFound) {
+      const resp = await this.notificationRepository.delete(id);
+      if(resp){
+        return true
+      }
+    }
   }
 }

@@ -1,9 +1,21 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { NotificationsService } from './notifications.service.js';
 import { NotificationsController } from './notifications.controller.js';
+import { NotificationRespository } from './repository/notifications.repository.js';
+import { Notification } from './entities/notification.entity.js';
+import { JwtAdapter } from '../auth/adapters/jwt.adapter.js';
+import { NotificationStrategyFactory } from './strategies/notification-strategy.factory.js';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([Notification])],
   controllers: [NotificationsController],
-  providers: [NotificationsService],
+  providers: [
+    NotificationsService,
+    NotificationRespository,
+    NotificationStrategyFactory,
+    JwtAdapter,
+  ],
+  exports: [TypeOrmModule]
 })
 export class NotificationsModule {}
