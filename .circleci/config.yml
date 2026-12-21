@@ -1,5 +1,7 @@
 version: 2.1
 
+orbs:
+  coveralls: coveralls/coveralls@2.2.6
 functions:
   setup-node: github.com/circleci-functions/setup-node@v0.7.0
   setup-postgres: github.com/circleci-functions/setup-postgres@v0.4.0
