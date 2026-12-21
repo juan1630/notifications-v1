@@ -1,5 +1,8 @@
 # Notifications backend project
 
+### Badges
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main)
+
 ## Features
 
 ### Notifications feaetures
@@ -61,3 +64,4 @@
 
 ## Route
 - API Swagger: http://localhost:3000/api
+
