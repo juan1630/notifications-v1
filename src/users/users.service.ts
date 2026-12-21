@@ -14,22 +14,14 @@ export class UsersService {
     private readonly encryptAdapter: EcryptAdapter,
   ) {}
   async create(createUserDto: CreateUserDto) {
-    try {
-      const { password, email, ...userDetails } = createUserDto;
-      const hashedPassword = this.encryptAdapter.encryptPassword(password);
-      const userResponse = await this.userRespository.createUser({
-        ...userDetails,
-        email,
-        password: hashedPassword,
-      });
-      return userResponse;
-    } catch (error: any) {
-      console.log(error);
-      if (error.code === '23505') {
-        throw new BadRequestException(error.detail);
-      }
-      throw new InternalServerErrorException();
-    }
+    const { password, email, ...userDetails } = createUserDto;
+    const hashedPassword = this.encryptAdapter.encryptPassword(password);
+    const userResponse = await this.userRespository.createUser({
+      ...userDetails,
+      email,
+      password: hashedPassword,
+    });
+    return userResponse;
   }
 
   async findOne(id: string) {

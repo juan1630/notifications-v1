@@ -1,4 +1,4 @@
-import { IsIn, IsString, MinLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MinLength } from 'class-validator';
 
 export class CreateNotificationDto {
   @IsString()
@@ -8,11 +8,11 @@ export class CreateNotificationDto {
   @MinLength(5)
   description: string;
   @IsString()
-  @MinLength(5)
+  @MinLength(3)
   chanel: string;
 
   @IsIn(['SMS', 'PUSH', 'EMAIL'])
-  staus: string;
   @IsString()
+  @IsOptional()
   status: string
 }
