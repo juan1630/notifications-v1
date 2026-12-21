@@ -1,0 +1,26 @@
+services:
+  api:
+    command:
+      sh -c "npm run start"
+    depends_on:
+      - db
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+    ports:
+      - 3000:3000
+  db:
+    image: postgres:14.3
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    container_name: notifications
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
