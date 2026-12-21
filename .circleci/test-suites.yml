@@ -1,12 +1,10 @@
 ---
 name: unit tests
-discover: npx vitest list --filesOnly --config vitest.config.ts
-run: node .circleci/run-vitest.cjs vitest.config.ts '<< outputs.junit >>' '<< test.atoms >>'
+run: npm run test
 outputs:
   junit: test-reports/unit/junit.xml
 ---
 name: e2e tests
-discover: npx vitest list --filesOnly --config vitest.config.e2e.ts
-run: node .circleci/run-vitest.cjs vitest.config.e2e.ts '<< outputs.junit >>' '<< test.atoms >>'
+run: npm run test:e2e
 outputs:
   junit: test-reports/e2e/junit.xml
