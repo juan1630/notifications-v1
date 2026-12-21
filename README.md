@@ -39,6 +39,7 @@
 - The ORM is being used Synchronize instead of migrations
 - May the token is not clear to obtain or could be a bad pratice
 - there are some test failing becasuse arenot in set up correctly
+- should set expiration time in my token
 
 
 ## Techs

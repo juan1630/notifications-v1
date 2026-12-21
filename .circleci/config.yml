@@ -1,0 +1,48 @@
+version: 2.1
+
+functions:
+  setup-node: github.com/circleci-functions/setup-node@v0.7.0
+  setup-postgres: github.com/circleci-functions/setup-postgres@v0.4.0
+
+jobs:
+  build-test-lint:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    environment:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "5432"
+      DB_NAME: teslodb
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: test-secret
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22.23.2"
+      - setup-node/install-packages
+      - setup-postgres:
+          with:
+            version: "14.3"
+            database: teslodb
+            password: postgres
+      - run:
+          name: Build
+          command: npm run build
+      - run:
+          name: Unit tests
+          command: circleci testsuite run "unit tests"
+      - run:
+          name: E2E tests
+          command: circleci testsuite run "e2e tests"
+      - store_test_results:
+          path: test-reports
+      - run:
+          name: Lint
+          command: npm run lint
+
+workflows:
+  main:
+    jobs:
+      - build-test-lint

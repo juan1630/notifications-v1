@@ -6,7 +6,7 @@ export class JwtAdapter {
 
 
   createToken(payload: string): string {
-    const token = jwt.sign({payload}, process.env.JWT_SECRET!);
+    const token = jwt.sign({payload}, process.env.JWT_SECRET!, { expiresIn: 60 * 60});
     return token;
   }
 
