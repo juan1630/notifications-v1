@@ -1,10 +1,12 @@
 ---
 name: unit tests
+discover: npx vitest list --filesOnly --config vitest.config.ts
 run: npm run test
 outputs:
   junit: test-reports/unit/junit.xml
 ---
 name: e2e tests
+discover: npx vitest list --filesOnly --config vitest.config.e2e.ts
 run: npm run test:e2e
 outputs:
   junit: test-reports/e2e/junit.xml
