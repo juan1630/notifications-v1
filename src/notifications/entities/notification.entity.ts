@@ -19,6 +19,9 @@ export class Notification {
   @Column('text')
   chanel: string;
 
+  @Column('text', {default: 'Non'})
+  sendTo: string
+
   @Column('text', { default: 'PENDING' })
   status: string;
 

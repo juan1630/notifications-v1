@@ -1,8 +1,7 @@
 # Notifications backend project
 
 ### Badges
-[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main)
-
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/4ZAAnWbGcUdU9VpQQvYcLD/FEdgPCFQHzdzU3SH2Nzygf/tree/main) 
 
 [![Coverage Status](https://coveralls.io/repos/github/juan1630/notifications-v1/badge.svg?branch=main)](https://coveralls.io/github/juan1630/notifications-v1?branch=main)
 
@@ -68,3 +67,6 @@
 ## Route
 - API Swagger: http://localhost:3000/api
 
+
+To rebuild the project use: 
+docker compose up --build --force-recreate -d

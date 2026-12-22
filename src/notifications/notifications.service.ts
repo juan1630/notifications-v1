@@ -8,24 +8,25 @@ import {
 import { CreateNotificationDto } from './dto/create-notification.dto.js';
 import { UpdateNotificationDto } from './dto/update-notification.dto.js';
 import { NotificationRespository } from './repository/notifications.repository.js';
-import { NotificationsEnum } from './enums/notifications.enum.js';
+import { ValidateStrategyFactory } from './validateSenderstrategy/validateStrategy.factory.js';
+import { ValidateStrategyContext } from './validateSenderstrategy/validateSenderContext.strategy.js';
 @Injectable()
 export class NotificationsService {
   constructor(
     private readonly notificationRepository: NotificationRespository,
+    private readonly validateStrategyFactory: ValidateStrategyFactory,
   ) {}
 
   async create(createNotificationDto: CreateNotificationDto, userId: string) {
-    if (
-      createNotificationDto.chanel.trim().toUpperCase() ===
-      NotificationsEnum.Sms
-    ) {
-      if (createNotificationDto.description.length > 160) {
-        throw new BadRequestException(
-          `Description for SMS only can contains 160 characters`,
-        );
-      }
-    }
+    const validationStrategy = this.validateStrategyFactory.validate(
+      createNotificationDto.chanel,
+    );
+    const strategy = new ValidateStrategyContext(
+      validationStrategy!,
+      createNotificationDto.sendTo,
+    );
+    strategy.validate();
+
     try {
       return await this.notificationRepository.saveNotification(
         createNotificationDto,

@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotificationsService } from './notifications.service.js';
 import { NotificationRespository } from './repository/notifications.repository.js';
+import { ValidateStrategyFactory } from './validateSenderstrategy/validateStrategy.factory.js';
 
 describe('NotificationsService', () => {
   let service: NotificationsService;
@@ -17,6 +18,10 @@ describe('NotificationsService', () => {
         {
           provide: NotificationRespository,
           useValue: { getAll, findById, delete:deleteMock },
+        },
+        {
+          provide: ValidateStrategyFactory,
+          useValue: { validate: vi.fn() },
         },
       ],
     }).compile();

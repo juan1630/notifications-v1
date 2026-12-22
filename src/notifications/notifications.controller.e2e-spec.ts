@@ -42,6 +42,7 @@ const create = vi.fn().mockResolvedValue({
   title: 'Test ----',
   description: 'test 2 description',
   chanel: 'push',
+  sendTo: 'user@example.com',
   status: 'SENT',
   user: {
     id: 10,
@@ -187,6 +188,7 @@ describe('UsersController (e2e)', () => {
       .send({
         title: 'Test ----',
         description: 'test 2 description',
+        sendTo: 'user@example.com',
         chanel: 'push',
       })
       .set('Authorization', 'Bearer valid-token')
@@ -196,6 +198,7 @@ describe('UsersController (e2e)', () => {
         title: 'Test ----',
         description: 'test 2 description',
         chanel: 'push',
+        sendTo: 'user@example.com',
         status: 'SENT',
         user: {
           id: 10,
@@ -210,6 +213,7 @@ describe('UsersController (e2e)', () => {
       .send({
         title: 'Test ----',
         description: 'test 2 description',
+        sendTo: 'user@example.com',
       })
       .set('Authorization', 'Bearer valid-token')
       .expect(400)
@@ -230,6 +234,7 @@ describe('UsersController (e2e)', () => {
         title: 'Test ----',
         description: 'test 2 description',
         chanel: 'push',
+        sendTo: 'user@example.com',
       })
       .set('Authorization', 'Bearer valid-token')
       .expect(201)
@@ -240,6 +245,7 @@ describe('UsersController (e2e)', () => {
             title: 'Test ----',
             description: 'test 2 description',
             chanel: 'push',
+            sendTo: 'user@example.com',
           },
           'user-id',
         );

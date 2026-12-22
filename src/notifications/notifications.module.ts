@@ -6,6 +6,7 @@ import { NotificationRespository } from './repository/notifications.repository.j
 import { Notification } from './entities/notification.entity.js';
 import { JwtAdapter } from '../auth/adapters/jwt.adapter.js';
 import { NotificationStrategyFactory } from './strategies/notification-strategy.factory.js';
+import { ValidateStrategyFactory } from './validateSenderstrategy/validateStrategy.factory.js'
 import { UsersModule } from '../users/users.module.js';
 
 @Module({
@@ -16,6 +17,7 @@ import { UsersModule } from '../users/users.module.js';
     NotificationRespository,
     NotificationStrategyFactory,
     JwtAdapter,
+    ValidateStrategyFactory
   ],
   exports: [TypeOrmModule]
 })
