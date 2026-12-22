@@ -36,6 +36,12 @@ jobs:
           name: Unit tests
           command: circleci testsuite run "unit tests"
       - run:
+          name: Unit test coverage
+          command: npm run test:cov
+      - coveralls/upload:
+          coverage_file: coverage/lcov.info
+          coverage_format: lcov
+      - run:
           name: E2E tests
           command: circleci testsuite run "e2e tests"
       - store_test_results:
